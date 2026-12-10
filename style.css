@@ -181,16 +181,25 @@ body {
     color: transparent;
     border-radius: 15px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
 }
 
 .number-btn:hover {
-    background: rgba(102, 126, 234, 0.1);
+    background: transparent;
+}
+
+.number-btn:active {
+    background: transparent;
+}
+
+.number-btn:focus {
+    outline: none;
 }
 
 .number-btn.active {
-    background: rgba(102, 126, 234, 0.2);
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+    background: transparent;
 }
 
 /* Position buttons in grid */
