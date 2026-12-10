@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Dice Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 3D Dice Game</h1>
+        
+        <div class="game-info">
+            <div class="score-board">
+                <h2>Last Roll: <span id="result">-</span></h2>
+                <p>Total Rolls: <span id="rollCount">0</span></p>
+            </div>
+        </div>
+
+        <div class="dice-container">
+            <div class="dice" id="dice">
+                <div class="face front">
+                    <span class="dot"></span>
+                </div>
+                <div class="face back">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="face right">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="face left">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="face top">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="face bottom">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <button id="rollBtn" class="roll-button">🎲 Roll Dice</button>
+        
+        <div class="controls">
+            <button id="resetBtn" class="reset-button">↺ Reset</button>
+        </div>
+
+        <div class="history">
+            <h3>Roll History</h3>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

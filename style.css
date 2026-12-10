@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+h1 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: fadeInDown 0.8s ease;
+}
+
+.game-info {
+    margin-bottom: 30px;
+}
+
+.score-board {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease;
+}
+
+.score-board h2 {
+    color: #667eea;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.score-board #result {
+    color: #764ba2;
+    font-weight: bold;
+}
+
+.score-board p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.dice-container {
+    perspective: 1000px;
+    margin: 50px auto;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dice {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s ease-out;
+    animation: fadeIn 1s ease;
+}
+
+.dice.rolling {
+    animation: roll 1s ease-out;
+}
+
+@keyframes roll {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+        transform: rotateX(720deg) rotateY(720deg) rotateZ(360deg);
+    }
+}
+
+.face {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(145deg, #ffffff, #e6e6e6);
+    border: 3px solid #333;
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.dot {
+    width: 25px;
+    height: 25px;
+    background: #333;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Face 1 - Front */
+.front {
+    transform: translateZ(75px);
+}
+
+.front .dot {
+    margin: auto;
+}
+
+/* Face 2 - Back */
+.back {
+    transform: rotateY(180deg) translateZ(75px);
+}
+
+.back .dot:nth-child(1) {
+    align-self: flex-start;
+}
+
+.back .dot:nth-child(2) {
+    align-self: flex-end;
+}
+
+/* Face 3 - Right */
+.right {
+    transform: rotateY(90deg) translateZ(75px);
+}
+
+.right .dot:nth-child(1) {
+    align-self: flex-start;
+}
+
+.right .dot:nth-child(2) {
+    align-self: center;
+}
+
+.right .dot:nth-child(3) {
+    align-self: flex-end;
+}
+
+/* Face 4 - Left */
+.left {
+    transform: rotateY(-90deg) translateZ(75px);
+}
+
+.left .dot:nth-child(1),
+.left .dot:nth-child(2) {
+    align-self: flex-start;
+}
+
+.left .dot:nth-child(3),
+.left .dot:nth-child(4) {
+    align-self: flex-end;
+}
+
+/* Face 5 - Top */
+.top {
+    transform: rotateX(90deg) translateZ(75px);
+}
+
+.top .dot:nth-child(1),
+.top .dot:nth-child(2) {
+    align-self: flex-start;
+}
+
+.top .dot:nth-child(3) {
+    align-self: center;
+}
+
+.top .dot:nth-child(4),
+.top .dot:nth-child(5) {
+    align-self: flex-end;
+}
+
+/* Face 6 - Bottom */
+.bottom {
+    transform: rotateX(-90deg) translateZ(75px);
+}
+
+.bottom .dot:nth-child(1),
+.bottom .dot:nth-child(2),
+.bottom .dot:nth-child(3) {
+    align-self: flex-start;
+}
+
+.bottom .dot:nth-child(4),
+.bottom .dot:nth-child(5),
+.bottom .dot:nth-child(6) {
+    align-self: flex-end;
+}
+
+.roll-button {
+    background: linear-gradient(145deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.roll-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.roll-button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.roll-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.controls {
+    margin: 20px 0;
+}
+
+.reset-button {
+    background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.reset-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.history {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 1s ease;
+}
+
+.history h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    min-height: 50px;
+}
+
+.history-item {
+    background: linear-gradient(145deg, #667eea, #764ba2);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    animation: popIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .dice {
+        width: 120px;
+        height: 120px;
+    }
+
+    .face {
+        width: 120px;
+        height: 120px;
+        padding: 15px;
+    }
+
+    .dot {
+        width: 20px;
+        height: 20px;
+    }
+
+    .front,
+    .back,
+    .right,
+    .left,
+    .top,
+    .bottom {
+        width: 120px;
+        height: 120px;
+    }
+
+    .front { transform: translateZ(60px); }
+    .back { transform: rotateY(180deg) translateZ(60px); }
+    .right { transform: rotateY(90deg) translateZ(60px); }
+    .left { transform: rotateY(-90deg) translateZ(60px); }
+    .top { transform: rotateX(90deg) translateZ(60px); }
+    .bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+    .roll-button {
+        padding: 15px 35px;
+        font-size: 1.2rem;
+    }
+}
