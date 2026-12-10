@@ -1,28 +1,24 @@
 const dice = document.getElementById('dice');
 const rollBtn = document.getElementById('rollBtn');
-const resetBtn = document.getElementById('resetBtn');
-const result = document.getElementById('result');
-const rollCount = document.getElementById('rollCount');
-const historyList = document.getElementById('historyList');
+const numberButtons = document.querySelectorAll('.number-btn');
 
-let rolls = 0;
-let history = [];
 let isRolling = false;
+let selectedNumber = null; // null means random
 
 // Dice face rotations for each number
 const diceRotations = {
-  1: { x: 0, y: 0, z: 0 },        // Front
-  2: { x: 0, y: 180, z: 0 },      // Back
-  3: { x: 0, y: -90, z: 0 },      // Right
-  4: { x: 0, y: 90, z: 0 },       // Left
-  5: { x: -90, y: 0, z: 0 },      // Top
-  6: { x: 90, y: 0, z: 0 }        // Bottom
+  1: { x: 0, y: 0, z: 0 },        // Front (1 dot)
+  2: { x: 0, y: 180, z: 0 },      // Back (2 dots)
+  3: { x: 0, y: -90, z: 0 },      // Right (3 dots) - rotate dice LEFT to see right face
+  4: { x: 0, y: 90, z: 0 },       // Left (4 dots) - rotate dice RIGHT to see left face
+  5: { x: -90, y: 0, z: 0 },      // Top (5 dots)
+  6: { x: 90, y: 0, z: 0 }        // Bottom (6 dots)
 };
 
 // Initialize
 function init() {
-  // Start with face 1 showing
-  dice.style.transform = `rotateX(${diceRotations[1].x}deg) rotateY(${diceRotations[1].y}deg) rotateZ(${diceRotations[1].z}deg)`;
+  // Start with dice hidden
+  dice.style.display = 'none';
 }
 
 // Roll the dice
@@ -32,120 +28,72 @@ function rollDice() {
   isRolling = true;
   rollBtn.disabled = true;
 
-  // Add rolling animation class
-  dice.classList.add('rolling');
+  // Use selected number or generate random
+  const randomNum = selectedNumber !== null ? selectedNumber : Math.floor(Math.random() * 6) + 1;
 
-  // Generate random number
-  const randomNum = Math.floor(Math.random() * 6) + 1;
+  // Get the target rotation
+  const rotation = diceRotations[randomNum];
 
-  // Play rolling animation
-  setTimeout(() => {
-    dice.classList.remove('rolling');
+  // Set transform instantly with no animation
+  dice.style.transition = 'none';
+  dice.style.transform = `
+    rotateX(${rotation.x}deg) 
+    rotateY(${rotation.y}deg) 
+    rotateZ(${rotation.z}deg)
+  `;
 
-    // Add extra rotations for more realistic effect
-    const extraRotations = Math.floor(Math.random() * 4) + 1;
-    const rotation = diceRotations[randomNum];
+  // Show dice instantly
+  dice.style.display = 'block';
+  dice.style.opacity = '1';
 
-    dice.style.transform = `
-            rotateX(${rotation.x + (360 * extraRotations)}deg) 
-            rotateY(${rotation.y + (360 * extraRotations)}deg) 
-            rotateZ(${rotation.z}deg)
-        `;
-
-    // Update result after animation
-    setTimeout(() => {
-      updateResult(randomNum);
-      isRolling = false;
-      rollBtn.disabled = false;
-    }, 500);
-  }, 1000);
+  // Update result immediately
+  updateResult(randomNum);
+  isRolling = false;
+  rollBtn.disabled = false;
 }
+
+// Handle number button clicks
+numberButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const number = parseInt(btn.dataset.number);
+
+    // Toggle selection
+    if (selectedNumber === number) {
+      // Deselect
+      selectedNumber = null;
+      btn.classList.remove('active');
+    } else {
+      // Select new number
+      selectedNumber = number;
+
+      // Remove active class from all buttons
+      numberButtons.forEach(b => b.classList.remove('active'));
+
+      // Add active class to clicked button
+      btn.classList.add('active');
+    }
+  });
+});
 
 // Update result display
 function updateResult(num) {
-  result.textContent = num;
-  rolls++;
-  rollCount.textContent = rolls;
-
-  // Add to history
-  addToHistory(num);
-
-  // Add celebration effect for 6
-  if (num === 6) {
-    result.style.color = '#FFD700';
-    setTimeout(() => {
-      result.style.color = '#764ba2';
-    }, 1000);
+  // Reset selection after rolling (one-time use)
+  if (selectedNumber !== null) {
+    selectedNumber = null;
+    numberButtons.forEach(b => b.classList.remove('active'));
   }
-}
-
-// Add roll to history
-function addToHistory(num) {
-  history.unshift(num);
-
-  // Keep only last 10 rolls
-  if (history.length > 10) {
-    history.pop();
-  }
-
-  // Update history display
-  updateHistoryDisplay();
-}
-
-// Update history display
-function updateHistoryDisplay() {
-  historyList.innerHTML = '';
-
-  history.forEach((num, index) => {
-    const item = document.createElement('div');
-    item.className = 'history-item';
-    item.textContent = num;
-    item.style.animationDelay = `${index * 0.05}s`;
-    historyList.appendChild(item);
-  });
-}
-
-// Reset game
-function resetGame() {
-  rolls = 0;
-  history = [];
-  result.textContent = '-';
-  rollCount.textContent = '0';
-  historyList.innerHTML = '';
-
-  // Reset dice position
-  dice.style.transform = `rotateX(0deg) rotateY(0deg) rotateZ(0deg)`;
-
-  // Add reset animation
-  dice.style.transition = 'transform 0.5s ease';
-  setTimeout(() => {
-    dice.style.transition = 'transform 1s ease-out';
-  }, 500);
 }
 
 // Event listeners
 rollBtn.addEventListener('click', rollDice);
-resetBtn.addEventListener('click', resetGame);
 
 // Keyboard support
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && !isRolling) {
     e.preventDefault();
     rollDice();
-  } else if (e.code === 'KeyR') {
-    resetGame();
   }
 });
 
 // Initialize on load
 init();
-
-// Add sound effects (optional - commented out)
-/*
-function playRollSound() {
-    const audio = new Audio('roll.mp3');
-    audio.play();
-}
-
-// Call playRollSound() in rollDice() function if you have a sound file
-*/

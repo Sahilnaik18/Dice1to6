@@ -1,72 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D Dice Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
-        <h1>🎲 3D Dice Game</h1>
-        
-        <div class="game-info">
-            <div class="score-board">
-                <h2>Last Roll: <span id="result">-</span></h2>
-                <p>Total Rolls: <span id="rollCount">0</span></p>
-            </div>
-        </div>
+        <div class="dice-area">
+            <button class="number-btn pos-top" data-number="1">1</button>
+            <button class="number-btn pos-left" data-number="4">4</button>
 
-        <div class="dice-container">
-            <div class="dice" id="dice">
-                <div class="face front">
-                    <span class="dot"></span>
-                </div>
-                <div class="face back">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-                <div class="face right">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-                <div class="face left">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-                <div class="face top">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-                <div class="face bottom">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
+            <div class="dice-container">
+                <div class="dice" id="dice">
+                    <div class="face front">
+                        <span class="number">1</span>
+                    </div>
+                    <div class="face back">
+                        <span class="number">2</span>
+                    </div>
+                    <div class="face right">
+                        <span class="number">3</span>
+                    </div>
+                    <div class="face left">
+                        <span class="number">4</span>
+                    </div>
+                    <div class="face top">
+                        <span class="number">5</span>
+                    </div>
+                    <div class="face bottom">
+                        <span class="number">6</span>
+                    </div>
                 </div>
             </div>
+
+            <button class="number-btn pos-right" data-number="2">2</button>
+            <button class="number-btn pos-bottom" data-number="3">3</button>
         </div>
 
-        <button id="rollBtn" class="roll-button">🎲 Roll Dice</button>
-        
-        <div class="controls">
-            <button id="resetBtn" class="reset-button">↺ Reset</button>
-        </div>
-
-        <div class="history">
-            <h3>Roll History</h3>
-            <div id="historyList" class="history-list"></div>
+        <div class="roll-area">
+            <button class="number-btn pos-roll-left" data-number="5">5</button>
+            <button id="rollBtn" class="roll-button">🎲 Roll Dice</button>
+            <button class="number-btn pos-roll-right" data-number="6">6</button>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
+
 </html>
